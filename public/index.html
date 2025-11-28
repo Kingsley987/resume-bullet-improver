@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Bullet Point Improver</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Resume Bullet Point Improver</h1>
+            <p>Enhance your resume with AI-powered improvements</p>
+        </header>
+
+        <main>
+            <section class="input-section" aria-label="Input section">
+                <label for="bullet-input">Enter your resume bullet point:</label>
+                <textarea 
+                    id="bullet-input" 
+                    placeholder="e.g., Worked on various projects and helped the team"
+                    maxlength="500"
+                    aria-describedby="char-count"
+                    aria-required="true"
+                ></textarea>
+                <div class="input-meta">
+                    <span id="char-count" aria-live="polite">0 / 500</span>
+                </div>
+
+                <label for="job-role">Target job role (optional):</label>
+                <select id="job-role" aria-label="Select target job role">
+                    <option value="">General</option>
+                    <option value="Software Engineer">Software Engineer</option>
+                    <option value="Product Manager">Product Manager</option>
+                    <option value="Data Scientist">Data Scientist</option>
+                    <option value="Marketing Manager">Marketing Manager</option>
+                    <option value="Sales Representative">Sales Representative</option>
+                    <option value="Designer">Designer</option>
+                </select>
+
+                <button id="submit-btn" type="button" aria-label="Improve bullet point">Improve Bullet Point</button>
+                <div id="error-message" class="error-message" role="alert" aria-live="assertive"></div>
+            </section>
+
+            <section class="output-section" id="output-section" aria-label="Output section">
+                <h2>Improved Bullet Point</h2>
+                <div id="output-text" class="output-text" role="region" aria-live="polite" aria-label="Improved bullet point result"></div>
+                <button id="copy-btn" class="copy-btn" style="display: none;" aria-label="Copy improved bullet point to clipboard">Copy to Clipboard</button>
+                <div id="copy-message" class="copy-message" role="status" aria-live="polite"></div>
+            </section>
+
+            <div id="loading" class="loading" style="display: none;" role="status" aria-live="polite" aria-label="Loading">
+                <div class="spinner" aria-hidden="true"></div>
+                <p>Improving your bullet point...</p>
+            </div>
+        </main>
+    </div>
+
+    <script src="validation.js"></script>
+    <script src="apiClient.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
